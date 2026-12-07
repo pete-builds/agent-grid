@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.db-*
+.env
+docker-compose.override.yml
+SESSION-RESUME.md
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/

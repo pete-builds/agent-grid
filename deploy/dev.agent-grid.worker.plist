@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- launchd agent for an Apple Silicon worker.
+     Replace the four CHANGE_ME values, copy to ~/Library/LaunchAgents/, then:
+     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/dev.agent-grid.worker.plist -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>dev.agent-grid.worker</string>
+  <key>ProgramArguments</key>
+  <array><string>CHANGE_ME/agent-grid-worker/.venv/bin/agent-grid-worker</string></array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>AGENT_GRID_URL</key><string>CHANGE_ME</string>
+    <key>AGENT_GRID_NODE</key><string>CHANGE_ME</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>CHANGE_ME/Library/Logs/agent-grid-worker.log</string>
+  <key>StandardErrorPath</key><string>CHANGE_ME/Library/Logs/agent-grid-worker.log</string>
+</dict>
+</plist>

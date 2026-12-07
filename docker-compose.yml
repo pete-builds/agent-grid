@@ -1,0 +1,20 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  agent-grid:
+    image: ghcr.io/pete-builds/agent-grid:0.1.0
+    container_name: agent-grid
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    env_file: .env
+    volumes:
+      - agent-grid-data:/data
+    logging: *default-logging
+
+volumes:
+  agent-grid-data:

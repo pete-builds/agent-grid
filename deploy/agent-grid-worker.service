@@ -1,0 +1,18 @@
+# systemd user unit for a Linux GPU worker.
+#   cp agent-grid-worker.service ~/.config/systemd/user/
+#   edit the two Environment lines and ExecStart, then:
+#   systemctl --user daemon-reload && systemctl --user enable --now agent-grid-worker
+#   loginctl enable-linger "$USER"   # keep it running while logged out
+[Unit]
+Description=agent-grid GPU worker
+After=network-online.target
+
+[Service]
+Environment=AGENT_GRID_URL=http://controlplane:8765
+Environment=AGENT_GRID_NODE=pc
+ExecStart=%h/agent-grid-worker/.venv/bin/agent-grid-worker
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

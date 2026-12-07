@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-grid"
+version = "0.1.0"
+description = "A mini datacenter for Claude: an MCP server that offloads heavy jobs to your own GPUs (CUDA first, Apple Silicon fallback) and returns a receipt for every run."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Pete Stergion" }]
+requires-python = ">=3.11"
+keywords = ["mcp", "mcp-server", "gpu", "cuda", "mlx", "embeddings", "self-hosted", "claude"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+# The control plane only. It never imports torch: the GPU work happens in the
+# worker, which installs the `worker` extra on the machine that owns the GPU.
+dependencies = [
+    "fastmcp==4.2.7",
+    "httpx>=0.28.1",
+    "numpy>=2.2",
+]
+
+[project.optional-dependencies]
+worker = [
+    "httpx>=0.28.1",
+    "numpy>=2.2",
+    "sentence-transformers>=5.0",
+    "torch>=2.6",
+]
+dev = [
+    "ruff>=0.17.4,<0.18",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
+
+[project.scripts]
+agent-grid = "agent_grid.server:main"
+agent-grid-worker = "agent_grid_worker.worker:main"
+
+[project.urls]
+Repository = "https://github.com/pete-builds/agent-grid"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_grid", "src/agent_grid_worker"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# The rule set is pinned here so a ruff upgrade never changes what CI enforces.
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
