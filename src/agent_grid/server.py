@@ -57,6 +57,8 @@ def main() -> None:
         port=settings.port,
         show_banner=False,
         uvicorn_config={"access_log": False},
+        # No per-session state lives here, so no Mcp-Session-Id to mint, track or leak.
+        stateless_http=True,
     )
 
 
