@@ -19,7 +19,7 @@ classifiers = [
 # The control plane only. It never imports torch: the GPU work happens in the
 # worker, which installs the `worker` extra on the machine that owns the GPU.
 dependencies = [
-    "fastmcp==4.2.9",
+    "fastmcp==4.2.10",
     "httpx>=0.28.1",
     "numpy>=2.2",
 ]
