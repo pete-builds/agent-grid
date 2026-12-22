@@ -1,5 +1,5 @@
 # The control plane only: no torch, no GPU. Workers run on the GPU machines.
-FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS builder
+FROM python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534 AS builder
 
 WORKDIR /build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
@@ -15,7 +15,7 @@ COPY pyproject.toml README.md LICENSE ./
 COPY src/ ./src/
 RUN pip install --no-deps --prefix=/install .
 
-FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+FROM python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534
 
 # The slim tag lags the Debian security archive. ADD keys the cache on that file's
 # content, so the upgrade reruns whenever Debian publishes a security update.
